@@ -39,7 +39,7 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-background">
-            <video autoplay muted loop>
+            <video autoplay muted loop playsinline>
                 <source src="videos/galaxy.mp4" type="video/mp4">
             </video>
             <div class="hero-overlay"></div>
@@ -61,7 +61,7 @@
             </div>
             <div class="hero-image" data-aos="fade-left" data-aos-duration="1000" data-aos-easing="ease-out">
                 <div class="image-container">
-                    <video autoplay muted loop class="hero-video">
+                    <video autoplay muted loop playsinline class="hero-video">
                         <source src="videos/hero-video.mp4" type="video/mp4">
                     </video>
                     <img src="images /bharat.jpg" alt="Bharat Yadav" class="hero-profile-img">
@@ -116,7 +116,7 @@
                         <img src="images /grid4.png" alt="About Image 3" class="about-img-3" data-aos="fade-up" data-aos-delay="300">
                     </div>
                     <div class="about-video" data-aos="fade-up" data-aos-delay="400">
-                        <video autoplay muted loop>
+                        <video autoplay muted loop playsinline>
                             <source src="videos/glob.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -160,7 +160,6 @@
                             <span class="skill-tag">CSS3</span>
                             <span class="skill-tag">JavaScript</span>
                             <span class="skill-tag">React</span>
-                            <span class="skill-tag">Vue.js</span>
                             <span class="skill-tag">TypeScript</span>
                         </div>
                     </div>
@@ -175,7 +174,6 @@
                             <span class="skill-tag">Python</span>
                             <span class="skill-tag">Django</span>
                             <span class="skill-tag">PHP</span>
-                            <span class="skill-tag">Laravel</span>
                         </div>
                     </div>
                     <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
@@ -187,8 +185,6 @@
                             <span class="skill-tag">MongoDB</span>
                             <span class="skill-tag">MySQL</span>
                             <span class="skill-tag">PostgreSQL</span>
-                            <span class="skill-tag">Redis</span>
-                            <span class="skill-tag">Firebase</span>
                         </div>
                     </div>
                     <div class="skill-category" data-aos="fade-up" data-aos-delay="400">
@@ -219,7 +215,7 @@
             <div class="projects-grid">
                 <div class="project-card" data-aos="flip-left" data-aos-delay="100">
                     <div class="project-image">
-                        <video muted loop class="project-video" data-project="1">
+                        <video muted loop playsinline preload="auto" class="project-video" data-project="1">
                             <source src="videos/project1.mp4" type="video/mp4">
                         </video>
                         <div class="project-overlay">
@@ -243,31 +239,26 @@
                 </div>
                 <div class="project-card" data-aos="flip-left" data-aos-delay="200">
                     <div class="project-image">
-                        <video muted loop class="project-video" data-project="2">
-                            <source src="videos/project2.mp4" type="video/mp4">
-                        </video>
+                        <img src="images /AI resume builder .png" alt="AI Resume Builder" class="project-img">
                         <div class="project-overlay">
-                            <button class="play-project-btn" data-video="project2" aria-label="Play project video">
-                                <i class='bx bx-play'></i>
-                            </button>
-                            <a href="#" class="project-link" aria-label="View project" title="View project">
+                            <a href="https://ai-resume-builder-ruby-pi.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View AI Resume Builder project" title="View AI Resume Builder project">
                                 <i class='bx bx-link-external'></i>
                             </a>
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3>Modern Portfolio</h3>
-                        <p>A sleek and modern portfolio website with smooth animations.</p>
+                        <h3>AI Resume Builder</h3>
+                        <p>Create, edit and download professional resumes with AI-powered assistance.</p>
                         <div class="project-tech">
                             <span>React</span>
-                            <span>CSS3</span>
+                            <span>Node.js</span>
                             <span>JavaScript</span>
                         </div>
                     </div>
                 </div>
                 <div class="project-card" data-aos="flip-left" data-aos-delay="300">
                     <div class="project-image">
-                        <video muted loop class="project-video" data-project="3">
+                        <video muted loop playsinline preload="auto" class="project-video" data-project="3">
                             <source src="videos/project3.mp4" type="video/mp4">
                         </video>
                         <div class="project-overlay">
@@ -283,9 +274,9 @@
                         <h3>Movie Landing Page</h3>
                         <p>An engaging movie landing page with dynamic content and user interactions.</p>
                         <div class="project-tech">
-                            <span>Vue.js</span>
                             <span>Node.js</span>
                             <span>MongoDB</span>
+                            <span>JavaScript</span>
                         </div>
                     </div>
                 </div>
@@ -296,7 +287,7 @@
     <!-- Special Effects Section -->
     <section class="effects">
         <div class="effects-container">
-            <video autoplay muted loop class="blackhole-video">
+            <video autoplay muted loop playsinline class="blackhole-video">
                 <source src="videos/blackhole.mp4" type="video/mp4">
             </video>
             <div class="effects-overlay" data-aos="zoom-in" data-aos-duration="1000">
@@ -332,7 +323,7 @@
                         </div>
                     </div>
                     <div class="contact-video">
-                        <video muted loop id="featuredVideo">
+                        <video muted loop playsinline id="featuredVideo">
                             <source src="videos/project1.mp4" type="video/mp4">
                         </video>
                         <div class="video-overlay">
@@ -344,16 +335,16 @@
                         </div>
                     </div>
                     <div class="social-links">
-                        <a href="#" class="social-link" aria-label="GitHub" title="GitHub">
+                        <a href="https://github.com/Bharatkumaryadav" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub">
                             <i class='bx bxl-github'></i>
                         </a>
-                        <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                        <a href="https://www.linkedin.com/in/bharat-kumar-yadav-6b97ba297/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
                             <i class='bx bxl-linkedin'></i>
                         </a>
-                        <a href="#" class="social-link" aria-label="YouTube" title="YouTube">
+                        <a href="https://www.youtube.com/@bharatp2774" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube" title="YouTube">
                             <i class='bx bxl-youtube'></i>
                         </a>
-                        <a href="#" class="social-link" aria-label="Twitter" title="Twitter">
+                        <a href="https://x.com/Bharatyada9" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter" title="Twitter">
                             <i class='bx bxl-twitter'></i>
                         </a>
                     </div>
@@ -384,14 +375,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-text">
-                    <p>&copy; 2024 Bharat Yadav. All rights reserved.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#contact">Contact</a>
+                    <p>&copy; 2025 Bharat Yadav. All rights reserved.</p>
                 </div>
             </div>
         </div>

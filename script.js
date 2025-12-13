@@ -23,6 +23,13 @@ class Portfolio {
             hamburger.addEventListener('click', () => {
                 hamburger.classList.toggle('active');
                 navMenu.classList.toggle('active');
+                
+                // Prevent body scroll when menu is open
+                if (navMenu.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
             });
         }
 
@@ -32,6 +39,7 @@ class Portfolio {
                 if (hamburger && navMenu) {
                     hamburger.classList.remove('active');
                     navMenu.classList.remove('active');
+                    document.body.style.overflow = '';
                 }
             });
         });
@@ -152,15 +160,23 @@ class Portfolio {
 
     // Video Handlers
     setupVideoHandlers() {
+        // Setup automatic video play when in viewport
+        this.setupAutoPlayVideos();
+        
         const videos = document.querySelectorAll('video');
         videos.forEach(video => {
-            // Skip autoplay videos
+            // Skip autoplay videos (background videos)
             if (video.hasAttribute('autoplay')) {
                 return;
             }
             
+            // For project videos, use intersection observer instead of hover
+            if (video.classList.contains('project-video')) {
+                return; // Handled by setupAutoPlayVideos
+            }
+            
             video.addEventListener('mouseenter', () => {
-                video.play();
+                video.play().catch(e => console.log('Video play failed:', e));
             });
             
             video.addEventListener('mouseleave', () => {
@@ -188,7 +204,7 @@ class Portfolio {
         if (featuredVideo && playBtn) {
             playBtn.addEventListener('click', () => {
                 if (featuredVideo.paused) {
-                    featuredVideo.play();
+                    featuredVideo.play().catch(e => console.log('Video play failed:', e));
                     playBtn.innerHTML = '<i class="bx bx-pause"></i>';
                 } else {
                     featuredVideo.pause();
@@ -203,6 +219,69 @@ class Portfolio {
         
         // Setup project video handlers
         this.setupProjectVideoHandlers();
+    }
+    
+    // Automatic video play when in viewport
+    setupAutoPlayVideos() {
+        // Ensure all videos are muted for autoplay (browser requirement)
+        const allVideos = document.querySelectorAll('video');
+        allVideos.forEach(video => {
+            if (!video.hasAttribute('autoplay')) {
+                video.muted = true;
+                video.setAttribute('playsinline', '');
+            }
+        });
+        
+        // Intersection Observer for automatic play
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                
+                if (entry.isIntersecting) {
+                    // Video is in viewport, play it
+                    if (video.paused) {
+                        video.play().catch(error => {
+                            // Autoplay was prevented, handle gracefully
+                            console.log('Autoplay prevented for:', video, error);
+                        });
+                    }
+                } else {
+                    // Video is out of viewport, pause it (optional - can be removed if you want videos to keep playing)
+                    // Uncomment the next line if you want videos to pause when out of view
+                    // if (!video.paused && !video.hasAttribute('autoplay')) {
+                    //     video.pause();
+                    // }
+                }
+            });
+        }, {
+            threshold: 0.3, // Play when 30% of video is visible
+            rootMargin: '0px'
+        });
+        
+        // Observe project videos for autoplay
+        const projectVideos = document.querySelectorAll('.project-video');
+        projectVideos.forEach(video => {
+            video.muted = true;
+            video.setAttribute('playsinline', '');
+            video.setAttribute('loop', '');
+            videoObserver.observe(video);
+        });
+        
+        // Observe about video for autoplay
+        const aboutVideo = document.querySelector('.about-video video');
+        if (aboutVideo) {
+            aboutVideo.muted = true;
+            aboutVideo.setAttribute('playsinline', '');
+            videoObserver.observe(aboutVideo);
+        }
+        
+        // Observe contact video for autoplay
+        const contactVideo = document.getElementById('featuredVideo');
+        if (contactVideo) {
+            contactVideo.muted = true;
+            contactVideo.setAttribute('playsinline', '');
+            // Don't autoplay contact video, let user control it
+        }
     }
     
     setupProjectVideoHandlers() {
@@ -225,7 +304,9 @@ class Portfolio {
                                 }
                             }
                         });
-                        video.play();
+                        video.play().catch(error => {
+                            console.log('Video play failed:', error);
+                        });
                         button.innerHTML = '<i class="bx bx-pause"></i>';
                     } else {
                         video.pause();
@@ -253,12 +334,18 @@ class Portfolio {
             const overlay = card.querySelector('.project-overlay');
             
             if (video && overlay) {
+                // Show overlay on hover (desktop) or touch (mobile)
                 card.addEventListener('mouseenter', () => {
                     overlay.style.opacity = '1';
                 });
                 
                 card.addEventListener('mouseleave', () => {
                     overlay.style.opacity = '0';
+                });
+                
+                // For mobile, show overlay on touch
+                card.addEventListener('touchstart', () => {
+                    overlay.style.opacity = '1';
                 });
             }
         });
@@ -289,6 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (hamburger && navMenu) {
                         hamburger.classList.remove('active');
                         navMenu.classList.remove('active');
+                        document.body.style.overflow = '';
                     }
                 }
             }
@@ -324,6 +412,7 @@ document.addEventListener('keydown', (e) => {
         if (hamburger && navMenu) {
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
+            document.body.style.overflow = '';
         }
     }
 });
