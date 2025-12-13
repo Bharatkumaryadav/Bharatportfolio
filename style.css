@@ -666,6 +666,15 @@ section {
     position: relative;
     height: 200px;
     overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
 }
 
 .project-image video,
@@ -679,6 +688,17 @@ section {
 
 .project-img {
     display: block;
+    object-fit: cover;
+    object-position: center;
+    background: var(--bg-primary);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: high-quality;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
 }
 
 /* Ensure videos are ready to play smoothly */
