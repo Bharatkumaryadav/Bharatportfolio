@@ -238,24 +238,27 @@ class Portfolio {
                 const video = entry.target;
                 
                 if (entry.isIntersecting) {
-                    // Video is in viewport, play it
+                    // Video is in viewport, play it immediately
                     if (video.paused) {
-                        video.play().catch(error => {
-                            // Autoplay was prevented, handle gracefully
-                            console.log('Autoplay prevented for:', video, error);
-                        });
+                        // Ensure video is ready
+                        if (video.readyState >= 2) {
+                            video.play().catch(error => {
+                                console.log('Autoplay prevented for:', video, error);
+                            });
+                        } else {
+                            // Wait for video to load
+                            video.addEventListener('loadeddata', () => {
+                                video.play().catch(error => {
+                                    console.log('Autoplay prevented for:', video, error);
+                                });
+                            }, { once: true });
+                        }
                     }
-                } else {
-                    // Video is out of viewport, pause it (optional - can be removed if you want videos to keep playing)
-                    // Uncomment the next line if you want videos to pause when out of view
-                    // if (!video.paused && !video.hasAttribute('autoplay')) {
-                    //     video.pause();
-                    // }
                 }
             });
         }, {
-            threshold: 0.3, // Play when 30% of video is visible
-            rootMargin: '0px'
+            threshold: 0.1, // Play when 10% of video is visible (more aggressive)
+            rootMargin: '50px' // Start loading 50px before entering viewport
         });
         
         // Observe project videos for autoplay
@@ -264,7 +267,15 @@ class Portfolio {
             video.muted = true;
             video.setAttribute('playsinline', '');
             video.setAttribute('loop', '');
+            video.setAttribute('preload', 'auto');
+            // Try to play immediately if already in viewport
             videoObserver.observe(video);
+            // Also try to play on load
+            video.addEventListener('loadedmetadata', () => {
+                if (video.getBoundingClientRect().top < window.innerHeight) {
+                    video.play().catch(e => console.log('Early play failed:', e));
+                }
+            });
         });
         
         // Observe about video for autoplay
@@ -398,6 +409,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         
         new Portfolio();
+        
+        // Additional attempt to play videos that are already in viewport
+        setTimeout(() => {
+            const projectVideos = document.querySelectorAll('.project-video');
+            projectVideos.forEach(video => {
+                const rect = video.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                if (isVisible && video.paused) {
+                    video.muted = true;
+                    video.play().catch(e => console.log('Initial play attempt failed:', e));
+                }
+            });
+        }, 500);
     } catch (error) {
         console.error('Error initializing portfolio:', error);
     }
