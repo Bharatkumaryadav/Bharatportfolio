@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Yadav - Full Stack Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images /bharat.jpg" alt="Bharat Yadav">
+                <span class="logo-text">Bharat<span class="gradient-text">Code</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <video autoplay muted loop>
+                <source src="videos/galaxy.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text" data-aos="fade-right" data-aos-duration="1000" data-aos-easing="ease-out">
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Bharat Yadav</span>
+                </h1>
+                <h2 class="hero-subtitle">Full Stack Developer</h2>
+                <p class="hero-description">
+                    I create amazing digital experiences with modern web technologies. 
+                    Passionate about building scalable applications and beautiful user interfaces.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000" data-aos-easing="ease-out">
+                <div class="image-container">
+                    <video autoplay muted loop class="hero-video">
+                        <source src="videos/hero-video.mp4" type="video/mp4">
+                    </video>
+                    <img src="images /bharat.jpg" alt="Bharat Yadav" class="hero-profile-img">
+                    <div class="image-glow"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Get to know me better</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right" data-aos-duration="800">
+                    <h3>Hello! I'm Bharat Yadav</h3>
+                    <p>
+                        I'm a passionate Full Stack Developer with 2+ years of experience in creating 
+                        dynamic and responsive web applications. I love turning complex problems into 
+                        simple, beautiful, and intuitive solutions.
+                    </p>
+                    <p>
+                        When I'm not coding, you can find me exploring new technologies, 
+                        contributing to open-source projects, or sharing my knowledge with the 
+                        developer community.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat" data-aos="zoom-in" data-aos-delay="100">
+                            <h4>2+</h4>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat" data-aos="zoom-in" data-aos-delay="200">
+                            <h4>50+</h4>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat" data-aos="zoom-in" data-aos-delay="300">
+                            <h4>100%</h4>
+                            <p>Client Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-images" data-aos="fade-left" data-aos-duration="800">
+                    <div class="about-image-grid">
+                        <img src="images /grid1.png" alt="About Image 1" class="about-img-1" data-aos="fade-up" data-aos-delay="100">
+                        <img src="images /grid2.png" alt="About Image 2" class="about-img-2" data-aos="fade-up" data-aos-delay="200">
+                        <img src="images /grid4.png" alt="About Image 3" class="about-img-3" data-aos="fade-up" data-aos-delay="300">
+                    </div>
+                    <div class="about-video" data-aos="fade-up" data-aos-delay="400">
+                        <video autoplay muted loop>
+                            <source src="videos/glob.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Skills & Technologies</h2>
+                <p class="section-subtitle">Technologies I work with</p>
+            </div>
+            <div class="skills-content">
+                <div class="skills-visual" data-aos="fade-right" data-aos-duration="1000">
+                    <img src="videos/digital brain.png" alt="Digital Brain" class="skills-brain">
+                    <div class="skills-slider">
+                        <div class="slider-track">
+                            <div class="slider-item"><img src="images /1.png" alt="Skill 1"></div>
+                            <div class="slider-item"><img src="images /2.png" alt="Skill 2"></div>
+                            <div class="slider-item"><img src="images /3.png" alt="Skill 3"></div>
+                            <div class="slider-item"><img src="images /4.png" alt="Skill 4"></div>
+                            <div class="slider-item"><img src="images /5.png" alt="Skill 5"></div>
+                            <div class="slider-item"><img src="images /6.png" alt="Skill 6"></div>
+                            <div class="slider-item"><img src="images /7.png" alt="Skill 7"></div>
+                            <div class="slider-item"><img src="images /8.png" alt="Skill 8"></div>
+                            <div class="slider-item"><img src="images /bharat.jpg" alt="Bharat"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-categories">
+                    <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+                        <div class="category-icon">
+                            <i class='bx bx-code-alt'></i>
+                        </div>
+                        <h3>Frontend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">TypeScript</span>
+                        </div>
+                    </div>
+                    <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                        <div class="category-icon">
+                            <i class='bx bx-server'></i>
+                        </div>
+                        <h3>Backend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">Laravel</span>
+                        </div>
+                    </div>
+                    <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+                        <div class="category-icon">
+                            <i class='bx bx-data'></i>
+                        </div>
+                        <h3>Database</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">Redis</span>
+                            <span class="skill-tag">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="skill-category" data-aos="fade-up" data-aos-delay="400">
+                        <div class="category-icon">
+                            <i class='bx bx-cog'></i>
+                        </div>
+                        <h3>Tools & Others</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Photoshop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Some of my recent work</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="project-image">
+                        <video muted loop class="project-video" data-project="1">
+                            <source src="videos/project1.mp4" type="video/mp4">
+                        </video>
+                        <div class="project-overlay">
+                            <button class="play-project-btn" data-video="project1" aria-label="Play project video">
+                                <i class='bx bx-play'></i>
+                            </button>
+                            <a href="#" class="project-link" aria-label="View project" title="View project">
+                                <i class='bx bx-link-external'></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Gaming Website</h3>
+                        <p>An interactive gaming website with modern animations and responsive design.</p>
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="project-image">
+                        <video muted loop class="project-video" data-project="2">
+                            <source src="videos/project2.mp4" type="video/mp4">
+                        </video>
+                        <div class="project-overlay">
+                            <button class="play-project-btn" data-video="project2" aria-label="Play project video">
+                                <i class='bx bx-play'></i>
+                            </button>
+                            <a href="#" class="project-link" aria-label="View project" title="View project">
+                                <i class='bx bx-link-external'></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Modern Portfolio</h3>
+                        <p>A sleek and modern portfolio website with smooth animations.</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="project-image">
+                        <video muted loop class="project-video" data-project="3">
+                            <source src="videos/project3.mp4" type="video/mp4">
+                        </video>
+                        <div class="project-overlay">
+                            <button class="play-project-btn" data-video="project3" aria-label="Play project video">
+                                <i class='bx bx-play'></i>
+                            </button>
+                            <a href="#" class="project-link" aria-label="View project" title="View project">
+                                <i class='bx bx-link-external'></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Movie Landing Page</h3>
+                        <p>An engaging movie landing page with dynamic content and user interactions.</p>
+                        <div class="project-tech">
+                            <span>Vue.js</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Effects Section -->
+    <section class="effects">
+        <div class="effects-container">
+            <video autoplay muted loop class="blackhole-video">
+                <source src="videos/blackhole.mp4" type="video/mp4">
+            </video>
+            <div class="effects-overlay" data-aos="zoom-in" data-aos-duration="1000">
+                <h2>Creating Digital Magic</h2>
+                <p>Every project is a journey into the unknown, where creativity meets technology</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's work together</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info" data-aos="fade-right" data-aos-duration="800">
+                    <h3>Let's Connect</h3>
+                    <p>I'm always interested in new opportunities and exciting projects. Feel free to reach out!</p>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class='bx bx-envelope'></i>
+                            <span>bharat@example.com</span>
+                        </div>
+                        <div class="contact-method">
+                            <i class='bx bx-phone'></i>
+                            <span>+977 123 456 789</span>
+                        </div>
+                        <div class="contact-method">
+                            <i class='bx bx-map'></i>
+                            <span>Siraha, Nepal</span>
+                        </div>
+                    </div>
+                    <div class="contact-video">
+                        <video muted loop id="featuredVideo">
+                            <source src="videos/project1.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-overlay">
+                            <h4>Featured Projects</h4>
+                            <p>Check out my latest work</p>
+                            <button class="play-btn" id="playFeaturedBtn" aria-label="Play featured video" title="Play featured video">
+                                <i class='bx bx-play'></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="GitHub" title="GitHub">
+                            <i class='bx bxl-github'></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                            <i class='bx bxl-linkedin'></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube" title="YouTube">
+                            <i class='bx bxl-youtube'></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter" title="Twitter">
+                            <i class='bx bxl-twitter'></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form" data-aos="fade-left" data-aos-duration="800">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2024 Bharat Yadav. All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
