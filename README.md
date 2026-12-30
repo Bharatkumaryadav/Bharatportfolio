@@ -2,7 +2,7 @@
 
 My personal portfolio website, showcasing my skills, projects and contact details.
 
-**Live site:** https://bharatkumaryadav.github.io/portfolio/
+**Live site:** https://bharatportfolio-p5kt.vercel.app/
 
 ## Features
 
